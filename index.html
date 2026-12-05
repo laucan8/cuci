@@ -341,16 +341,17 @@ details summary::-webkit-details-marker{display:none}
     <div class="card"><h3>⚙️ Tarif & model daya</h3>
       <label class="fl">Golongan listrik PLN (tarif Okt–Des 2026)</label>
       <select id="tariffSel">
+        <option value="1700" selected>Apartemen (tagihan pengelola) · Rp1.700</option>
         <option value="415">R-1 450 VA subsidi · Rp415</option>
         <option value="605">R-1 900 VA subsidi · Rp605</option>
         <option value="1352">R-1 900 VA RTM · Rp1.352</option>
-        <option value="1444.70" selected>R-1 1.300–2.200 VA · Rp1.444,70</option>
+        <option value="1444.70">R-1 1.300–2.200 VA · Rp1.444,70</option>
         <option value="1699.53">R-2/R-3 ≥3.500 VA · Rp1.699,53</option>
         <option value="custom">Lainnya…</option>
       </select>
       <input type="number" id="tariffCustom" placeholder="Rp per kWh" style="display:none;margin-top:8px">
-      <label class="fl">Tarif air (Rp per m³, sesuaikan tagihan PAM)</label>
-      <input type="number" id="waterRp" value="7500">
+      <label class="fl">Tarif air marginal (Rp per m³ · blok 11–20 m³ di tagihan Anda)</label>
+      <input type="number" id="waterRp" value="17500">
       <label class="fl">Model daya rata-rata per tahap (W) · label mesin: cuci 2000 W, kering 1500 W</label>
       <div id="pmodel"></div>
       <div class="btns" style="margin-top:10px"><button class="btn g" id="pmReset">Reset default</button><button class="btn p" id="pmSave">Simpan</button></div>
@@ -412,7 +413,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem('cuci_' + k); r
 const DEFAULT_PM = {DETECTING:60,RUNNING:450,RINSING:120,SPINNING:350,DRYING:1250,COOL_DOWN:150,REFRESHING:900,PAUSE:5,RINSE_HOLD:5};
 const WATER_LPM = {DETECTING:1.5,RUNNING:.6,RINSING:1.6,SPINNING:0,DRYING:.35};
 let PM = Object.assign({}, DEFAULT_PM, store.get('pm', {}));
-let TARIFF = store.get('tariff', 1444.70), WATER_RP = store.get('water', 7500), token = store.get('tok', '');
+let TARIFF = store.get('tariff', 1700), WATER_RP = store.get('water', 17500), token = store.get('tok', '');
 const STAGES = [['DETECTING','Deteksi'],['RUNNING','Cuci'],['RINSING','Bilas'],['SPINNING','Peras'],['DRYING','Kering'],['END','Selesai']];
 const STAGE_NAME = {DETECTING:'Deteksi/isi air',RUNNING:'Cuci',RINSING:'Bilas',SPINNING:'Peras',DRYING:'Kering',COOL_DOWN:'Pendinginan',REFRESHING:'Steam',PAUSE:'Jeda',RINSE_HOLD:'Tahan bilas',ERROR:'Error'};
 const STAGE_COLOR = {DETECTING:'#00a888',RUNNING:'#338ced',RINSING:'#9887ef',SPINNING:'#e24d8b',DRYING:'#e76624',COOL_DOWN:'#d28e05',REFRESHING:'#0aac23',PAUSE:'#667089',RINSE_HOLD:'#667089',ERROR:'#dc3c3d'};
