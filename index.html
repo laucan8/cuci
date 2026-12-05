@@ -447,14 +447,20 @@ function liveCycle(s) {
 
 // ------------------------------------------------------------ data
 let S = null, HIST = [], CYC = [], ALERTS = [], ENERGY = null;
+let SHA = null, shaAt = 0;
+async function dataSha() {
+  // raw.githubusercontent caches a branch URL ~5 min; a commit-SHA URL is immutable and never stale
+  if (Date.now() - shaAt < 55000 && SHA) return SHA;
+  try {
+    const h = {Accept: 'application/vnd.github+json'}; if (token) h.Authorization = `Bearer ${token}`;
+    const r = await fetch(`https://api.github.com/repos/${DATA_REPO}/commits/data`, {headers: h, cache: 'no-store'});
+    if (r.ok) { SHA = (await r.json()).sha; shaAt = Date.now(); }
+  } catch (e) {}
+  return SHA;
+}
 async function getFile(name) {
-  if (token) {
-    try {
-      const r = await fetch(`https://api.github.com/repos/${DATA_REPO}/contents/${name}?ref=data&t=${Date.now()}`, {headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json'}, cache: 'no-store'});
-      if (r.ok) return r.json();
-    } catch (e) {}
-  }
-  const r = await fetch(`https://raw.githubusercontent.com/${DATA_REPO}/data/${name}?t=${Date.now()}`, {cache: 'no-store'});
+  const sha = await dataSha();
+  const r = await fetch(`https://raw.githubusercontent.com/${DATA_REPO}/${sha || 'data'}/${name}${sha ? '' : '?t=' + Date.now()}`, {cache: sha ? 'default' : 'no-store'});
   if (!r.ok) throw new Error(name + ' ' + r.status);
   return r.json();
 }
@@ -471,18 +477,19 @@ function render() {
   const s = S, run = s.run_state || '';
   const h = HEALTH[s.health] || HEALTH.OFFLINE;
   $('health').className = 'pill ' + h[0]; $('health').textContent = `${h[1]} ${h[2]}`;
+  const coolDone = run === 'COOL_DOWN' && !s.remain_min;
   const SHORT = {DETECTING:'Deteksi & isi air',RUNNING:'Mencuci',RINSING:'Membilas',SPINNING:'Memeras',DRYING:'Mengeringkan',COOL_DOWN:'Pendinginan',REFRESHING:'Steam refresh',PAUSE:'Dijeda',RINSE_HOLD:'Tahan bilas',END:'Selesai',POWER_OFF:'Mati',INITIAL:'Standby',ERROR:'Error'};
-  $('stage').textContent = SHORT[run] || s.run_state_id || (s.health === 'OFFLINE' ? 'Tidak terhubung' : '—');
-  const act = ACTIVE.includes(run) || run === 'PAUSE' || run === 'RINSE_HOLD';
-  $('sub').textContent = s.health === 'OFFLINE' ? (s.error_msg || '') : act ? `Mulai ${ft(s.cycle && s.cycle.start || s.cycle_start)}${s.cycle && s.cycle.partial ? ' (monitor bergabung di tengah)' : ''}` : run === 'END' ? 'Selesai — angkat cucian' : 'Mesin standby';
+  $('stage').textContent = coolDone ? 'Selesai' : SHORT[run] || s.run_state_id || (s.health === 'OFFLINE' ? 'Tidak terhubung' : '—');
+  const act = (ACTIVE.includes(run) || run === 'PAUSE' || run === 'RINSE_HOLD') && !coolDone;
+  $('sub').textContent = s.health === 'OFFLINE' ? (s.error_msg || '') : coolDone ? 'Selesai ✓ · pendinginan anti-kusut, cucian bisa diangkat' : act ? `Mulai ${ft(s.cycle && s.cycle.start || s.cycle_start)}${s.cycle && s.cycle.partial ? ' (monitor bergabung di tengah)' : ''}` : run === 'END' ? 'Selesai — angkat cucian' : 'Mesin standby';
   // countdown
   if (act) { const m = s.remain_min || 0; $('remain').textContent = m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` : m; $('remainU').textContent = m >= 60 ? 'jam' : 'menit lagi'; }
-  else { $('remain').textContent = run === 'END' ? '✓' : '—'; $('remainU').textContent = ''; }
+  else { $('remain').textContent = run === 'END' || coolDone ? '✓' : '—'; $('remainU').textContent = ''; }
   $('eta').textContent = s.eta ? `perkiraan selesai ${ft(s.eta)}` : '';
-  const pct = s.total_min ? Math.max(0, Math.min(1, 1 - s.remain_min / s.total_min)) : (run === 'END' ? 1 : 0);
+  const pct = coolDone ? 1 : s.total_min ? Math.max(0, Math.min(1, 1 - s.remain_min / s.total_min)) : (run === 'END' ? 1 : 0);
   $('prog').style.width = (pct * 100).toFixed(1) + '%';
   const idx = STAGES.findIndex(x => x[0] === run);
-  $('steps').innerHTML = STAGES.map((x, i) => `<div class="${idx > i || run === 'END' ? 'd' : ''} ${idx === i ? 'n' : ''}"><i></i><span>${x[1]}</span></div>`).join('');
+  $('steps').innerHTML = STAGES.map((x, i) => `<div class="${idx > i || run === 'END' || coolDone ? 'd' : ''} ${idx === i ? 'n' : ''}"><i></i><span>${x[1]}</span></div>`).join('');
   // live dot
   const age = (Date.now() - new Date(s.updated)) / 60000;
   $('upd').textContent = `${ft(s.updated)} · ${age < 1 ? 'baru saja' : Math.round(age) + 'm lalu'}`;
@@ -835,7 +842,7 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
 }));
 // ticker: refresh live cost every 5 s, data every 60 s
 setInterval(() => { if (S && S.cycle) { renderEnergy(); } }, 5000);
-setInterval(load, 60000);
+setInterval(load, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 load();
