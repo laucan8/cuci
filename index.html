@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Cuci · Mesin Cuci LG</title>
+<meta name="theme-color" content="#07090e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cuci">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090e;--bg2:#0c1018;--card:#121722;--card2:#181e2c;--line:#222a3b;--line2:#2c3549;
+  --tx:#eef2f8;--tx2:#9aa4b8;--tx3:#667089;
+  --blue:#338ced;--blue2:#66b3ff;--orange:#e76624;--aqua:#00a888;--yellow:#d28e05;--magenta:#e24d8b;--green:#0aac23;--violet:#9887ef;
+  --good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --safe-b:env(safe-area-inset-bottom);--r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--font);overscroll-behavior-y:none}
+body{min-height:100dvh;background:radial-gradient(120% 60% at 50% -10%,rgba(51,140,237,.18),transparent 60%),var(--bg)}
+.mono{font-family:var(--mono)}.tx2{color:var(--tx2)}.tx3{color:var(--tx3)}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(96px + var(--safe-b))}
+/* header */
+.hd{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.hd h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.hd .s{font-size:12px;color:var(--tx2)}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);animation:ping 2s infinite}
+.dot.st{background:var(--warning);animation:none}.dot.off{background:var(--critical);animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(10,172,35,.55)}70%{box-shadow:0 0 0 9px rgba(10,172,35,0)}100%{box-shadow:0 0 0 0 rgba(10,172,35,0)}}
+/* tabs */
+.tab{display:none;animation:fade .35s ease}.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 10px calc(8px + var(--safe-b));background:rgba(10,13,20,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--line)}
+nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+nav button{background:none;border:0;color:var(--tx3);font:600 10.5px var(--font);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;cursor:pointer;transition:color .2s}
+nav button svg{width:22px;height:22px;transition:transform .25s}
+nav button.on{color:var(--tx)}nav button.on svg{transform:translateY(-2px);color:var(--blue2)}
+/* cards */
+.card{background:linear-gradient(180deg,var(--card),#0f141e);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.card h3{margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);font-weight:700;display:flex;align-items:center;gap:8px}
+.card h3 .r{margin-left:auto;letter-spacing:0;text-transform:none;color:var(--tx3);font-weight:600}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(10,172,35,.14);color:var(--good)}
+.pill.w{background:rgba(251,179,21,.14);color:var(--warning)}.pill.c{background:rgba(220,60,61,.16);color:var(--critical)}.pill.s{background:rgba(241,138,89,.15);color:var(--serious)}.pill.n{background:var(--line);color:var(--tx2)}
+/* hero washer */
+.hero{padding:10px 10px 16px;text-align:center;background:radial-gradient(90% 70% at 50% 35%,rgba(51,140,237,.10),transparent 70%),linear-gradient(180deg,var(--card),#0d1119)}
+#washer{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+#washer.shake{animation:shake .09s linear infinite}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(.8px,-.6px)}50%{transform:translate(-.7px,.5px)}75%{transform:translate(.6px,.7px)}100%{transform:translate(0,0)}}
+.steam path{animation:steam 3.2s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.1s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleY(.6)}30%{opacity:.55}100%{opacity:0;transform:translateY(-38px) scaleY(1.2)}}
+.drip circle{animation:drip 1.1s ease-in infinite;opacity:0}
+.drip circle:nth-child(2){animation-delay:.37s}.drip circle:nth-child(3){animation-delay:.74s}
+@keyframes drip{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1}100%{opacity:0;transform:translateY(20px)}}
+.glow-err{animation:errglow 1.2s ease-in-out infinite}
+@keyframes errglow{50%{opacity:.25}}
+.stage{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:6px 0 0;line-height:1.1}
+.sub{font-size:13px;color:var(--tx2);margin-top:4px;min-height:19px}
+.count{display:flex;justify-content:center;align-items:baseline;gap:6px;margin-top:10px}
+.count .big{font-size:54px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;background:linear-gradient(180deg,#fff,#9fc9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.count .u{font-size:13px;color:var(--tx2)}
+.prog{height:8px;border-radius:4px;background:var(--line);margin:14px 4px 0;overflow:hidden;position:relative}
+.prog i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.prog i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shim 2s infinite}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(200%)}}
+.steps{display:flex;gap:5px;margin:14px 4px 0}
+.steps div{flex:1;min-width:0;text-align:center}
+.steps i{display:block;height:5px;border-radius:3px;background:var(--line);transition:background .4s}
+.steps .d i{background:var(--blue)}.steps .n i{background:linear-gradient(90deg,var(--blue),var(--blue2));box-shadow:0 0 12px rgba(102,179,255,.8);animation:breath 1.6s ease-in-out infinite}
+@keyframes breath{50%{opacity:.55}}
+.steps span{display:block;font-size:10.5px;color:var(--tx3);margin-top:5px}
+.steps .n span{color:var(--tx);font-weight:700}
+/* metric tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0}
+.tile b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile span{font-size:11px;color:var(--tx2)}
+.tile small{display:block;font-size:10px;color:var(--tx3);margin-top:1px}
+/* gauge */
+.gauge{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.gauge svg{width:150px;height:auto;overflow:visible}
+.money{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.money small{font-size:13px;color:var(--tx2);font-weight:600}
+/* loop sensor */
+.loop{display:flex;gap:12px;align-items:center}
+.loop .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(0,168,136,.14);flex:none}
+.meter{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:4px;transition:width .8s}
+.meter .mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tx3)}
+/* banner */
+.banner{border-radius:var(--r);padding:14px 16px;margin-bottom:12px;border:1px solid var(--critical);background:linear-gradient(135deg,rgba(220,60,61,.22),rgba(220,60,61,.06));display:none}
+.banner.on{display:block;animation:fade .4s}.banner.w{border-color:var(--warning);background:linear-gradient(135deg,rgba(251,179,21,.18),rgba(251,179,21,.04))}
+.banner b{display:block;font-size:15px;margin-bottom:4px}.banner p{margin:0;font-size:13px;color:var(--tx2)}
+.banner ol{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--tx2)}
+/* sensor list */
+.grp{margin-bottom:12px}
+.sl{display:flex;align-items:center;gap:11px;padding:11px 2px;border-top:1px solid var(--line)}
+.sl:first-of-type{border-top:0}
+.sl .e{width:34px;height:34px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:16px;flex:none}
+.sl .m{flex:1;min-width:0}
+.sl .k{font-size:13.5px;font-weight:600}
+.sl .f{font-family:var(--mono);font-size:10px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl .v{text-align:right;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl .v small{display:block;font-size:10.5px;color:var(--tx3);font-weight:500}
+.chip{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(10,172,35,.14);color:var(--good)}
+.chip.w{background:rgba(251,179,21,.14);color:var(--warning)}.chip.c{background:rgba(220,60,61,.16);color:var(--critical)}.chip.n{background:var(--line);color:var(--tx2)}
+.diag{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.dg{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.dg .c{font:600 11.5px var(--mono);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(10,172,35,.14);color:var(--good);flex:none}
+.dg.bad{border-color:var(--critical);background:rgba(220,60,61,.12)}.dg.bad .c{background:var(--critical);color:#fff}
+.dg .n{font-size:12px;font-weight:600;line-height:1.2}.dg .st{font-size:10.5px;color:var(--tx2)}
+/* charts */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#0b0f17;border:1px solid var(--line2);border-radius:10px;padding:6px 9px;font-size:11.5px;white-space:nowrap;display:none;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--tx2);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hbar{display:grid;grid-template-columns:78px 1fr 74px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}
+.hbar .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.hbar .t i{display:block;height:100%;border-radius:5px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums}
+/* forms */
+label.fl{display:block;font-size:12px;color:var(--tx2);margin:12px 0 6px}
+select,input[type=text],input[type=password],input[type=number]{font:inherit;width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.sim{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13px}
+.sim b{font-variant-numeric:tabular-nums}
+/* buttons */
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:700 14.5px var(--font);border:1px solid var(--line2);background:var(--card2);color:var(--tx);padding:15px 12px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(145deg,#338ced,#1757ac);border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(51,140,237,.35)}
+.btn.d{color:var(--critical)}.btn.arm{background:var(--critical);border-color:var(--critical);color:#fff}
+.btn.g{background:transparent}
+.note{font-size:12.5px;color:var(--tx2);margin-top:10px;line-height:1.5}.note b{color:var(--tx)}
+/* history */
+.cy{padding:12px 0;border-top:1px solid var(--line)}
+.cy:first-child{border-top:0}
+.cy .h{display:flex;align-items:center;gap:8px}
+.cy .h b{font-size:14px}
+.cy .h .r{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.cy .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 6px;background:var(--line)}
+.cy .bar i{display:block;height:100%}
+.cy .meta{font-size:11.5px;color:var(--tx2)}
+.cy .an{font-size:11.5px;color:var(--warning);margin-top:3px}
+.ev{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+.ev:first-child{border-top:0}
+.ev time{color:var(--tx3);min-width:74px;font-size:11.5px}
+.empty{color:var(--tx3);font-size:13px;text-align:center;padding:18px 0}
+pre{font:11px/1.5 var(--mono);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:300px;color:var(--tx2)}
+details summary{cursor:pointer;color:var(--tx2);font-size:13px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%) translateY(20px);background:#1b2233;border:1px solid var(--line2);padding:10px 16px;border-radius:14px;font-size:13px;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hd">
+    <div><h1>Cuci</h1><div class="s" id="hdSub">LG FV1409D3V · 9/6 kg</div></div>
+    <div class="live"><i class="dot" id="dot"></i><span id="upd">memuat…</span></div>
+  </div>
+
+  <!-- ===================== LIVE ===================== -->
+  <section class="tab on" id="t-live">
+    <div class="banner" id="banner"></div>
+    <div class="card hero">
+      <svg id="washer" viewBox="0 0 300 350" aria-label="Animasi mesin cuci">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4252"/><stop offset=".5" stop-color="#262c38"/><stop offset="1" stop-color="#1a1f29"/></linearGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef6"/><stop offset=".35" stop-color="#8d96a8"/><stop offset=".6" stop-color="#4b5263"/><stop offset="1" stop-color="#c7cfdc"/></linearGradient>
+          <radialGradient id="drumbg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#1d2433"/><stop offset="1" stop-color="#05070b"/></radialGradient>
+          <radialGradient id="heat" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#f18a59" stop-opacity=".55"/><stop offset="1" stop-color="#f18a59" stop-opacity="0"/></radialGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66b3ff" stop-opacity=".75"/><stop offset="1" stop-color="#1757ac" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="porth"><circle cx="150" cy="212" r="74"/></clipPath>
+          <filter id="blur"><feGaussianBlur stdDeviation="1.4"/></filter>
+          <filter id="glowf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="150" cy="342" rx="118" ry="7" fill="#000" opacity=".5"/>
+        <rect x="22" y="8" width="256" height="328" rx="22" fill="url(#body)" stroke="#4a5263" stroke-width="1"/>
+        <rect x="22" y="8" width="256" height="70" rx="22" fill="#2d3442"/>
+        <rect x="22" y="56" width="256" height="22" fill="#2d3442"/>
+        <line x1="22" y1="78" x2="278" y2="78" stroke="#151922" stroke-width="2"/>
+        <!-- detergent drawer -->
+        <g id="drawer"><rect x="36" y="24" width="78" height="38" rx="7" fill="#20252f" stroke="#3d4555"/>
+          <rect x="44" y="49" width="62" height="5" rx="2.5" fill="#3d4555"/>
+          <rect id="drawerGlow" x="36" y="24" width="78" height="38" rx="7" fill="none" stroke="#66b3ff" stroke-width="2" opacity="0"/>
+          <g class="drip" id="drip" opacity="0"><circle cx="58" cy="30" r="2.4" fill="#66b3ff"/><circle cx="75" cy="30" r="2.4" fill="#66b3ff"/><circle cx="92" cy="30" r="2.4" fill="#66b3ff"/></g>
+        </g>
+        <!-- dial -->
+        <circle cx="140" cy="43" r="15" fill="url(#chrome)"/><circle cx="140" cy="43" r="10" fill="#2a303c"/>
+        <circle id="dialLed" cx="140" cy="31.5" r="1.8" fill="#66b3ff" filter="url(#glowf)"/>
+        <!-- display -->
+        <rect x="166" y="24" width="98" height="38" rx="7" fill="#05070b" stroke="#3d4555"/>
+        <text id="lcd" x="215" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="600" fill="#9fd0ff" filter="url(#glowf)">--:--</text>
+        <circle id="lcdDot" cx="176" cy="32" r="2" fill="#0aac23"/>
+        <text x="40" y="102" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="800" fill="#8b94a6">LG</text>
+        <text x="260" y="102" text-anchor="end" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#6b7489">AI DD · Steam</text>
+        <!-- porthole -->
+        <circle cx="150" cy="212" r="98" fill="#151922"/>
+        <circle cx="150" cy="212" r="92" fill="url(#chrome)"/>
+        <circle cx="150" cy="212" r="80" fill="#0b0e14"/>
+        <g clip-path="url(#porth)">
+          <rect x="70" y="132" width="160" height="160" fill="url(#drumbg)"/>
+          <circle id="heatGlow" cx="150" cy="212" r="74" fill="url(#heat)" opacity="0"/>
+          <g id="drum"></g>
+          <g id="clothes"></g>
+          <path id="wave2" fill="#1757ac" opacity=".5"/>
+          <path id="wave" fill="url(#water)"/>
+          <g id="bubbles"></g>
+          <circle cx="150" cy="212" r="74" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="10"/>
+        </g>
+        <circle cx="150" cy="212" r="74" fill="url(#glass)"/>
+        <path d="M100 168 A62 62 0 0 1 152 148" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle id="errRing" cx="150" cy="212" r="88" fill="none" stroke="#dc3c3d" stroke-width="4" opacity="0" class="glow-err"/>
+        <rect x="236" y="196" width="10" height="32" rx="5" fill="#4b5263"/>
+        <g class="steam" id="steam" opacity="0" stroke="#ffd2b8" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M120 120 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M150 118 q8 -10 0 -20 q-8 -10 0 -20"/><path d="M180 120 q8 -10 0 -20 q-8 -10 0 -20"/>
+        </g>
+      </svg>
+      <span class="pill" id="health">—</span>
+      <div class="stage" id="stage">Memuat…</div>
+      <div class="sub" id="sub">&nbsp;</div>
+      <div class="count"><span class="big" id="remain">--</span><span class="u" id="remainU"></span></div>
+      <div class="sub" id="eta"></div>
+      <div class="prog"><i id="prog" style="width:0"></i></div>
+      <div class="steps" id="steps"></div>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Listrik & biaya siklus ini <span class="r" id="costNote">estimasi</span></h3>
+      <div class="gauge">
+        <svg viewBox="0 0 150 92" aria-label="Daya saat ini">
+          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#00a888"/><stop offset=".5" stop-color="#d28e05"/><stop offset="1" stop-color="#e76624"/></linearGradient></defs>
+          <path d="M15 82 A60 60 0 0 1 135 82" fill="none" stroke="#222a3b" stroke-width="11" stroke-linecap="round"/>
+          <path id="garc" d="M15 82 A60 60 0 0 1 135 82" fill="none" stroke="url(#gg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/>
+          <g id="needle" style="transform-origin:75px 82px;transition:transform 1s cubic-bezier(.3,1.4,.5,1)"><line x1="75" y1="82" x2="75" y2="34" stroke="#eef2f8" stroke-width="2.5" stroke-linecap="round"/></g>
+          <circle cx="75" cy="82" r="5" fill="#eef2f8"/>
+          <text id="gW" x="75" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#eef2f8" font-family="Plus Jakarta Sans">0 W</text>
+          <text x="12" y="92" font-size="8" fill="#667089">0</text><text x="138" y="92" text-anchor="end" font-size="8" fill="#667089">2 kW</text>
+        </svg>
+        <div>
+          <div class="money" id="money">Rp0</div>
+          <div class="tx2" style="font-size:12.5px" id="kwh">0,00 kWh · air 0 L</div>
+          <div class="tx3" style="font-size:11.5px;margin-top:6px" id="rate">—</div>
+        </div>
+      </div>
+      <div class="tiles" style="margin-top:12px">
+        <div class="tile"><span>Daya tahap</span><b id="tW">—</b><small>estimasi</small></div>
+        <div class="tile"><span>Biaya/jam</span><b id="tRph">—</b><small>pada tahap ini</small></div>
+        <div class="tile"><span>Rata² siklus</span><b id="tAvg">—</b><small id="tAvgN">riwayat</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💧 Sensor loop isi air <span class="r" id="loopChip"></span></h3>
+      <div class="loop">
+        <div class="ic">💧</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700" id="loopTitle">—</div>
+          <div class="tx2" style="font-size:12.5px" id="loopText">Mengukur lama tahap deteksi/isi air awal.</div>
+          <div class="meter"><i id="loopBar" style="width:0;background:var(--aqua)"></i><span class="mk" style="left:33.3%"></span><span class="mk" style="left:50%"></span><span class="mk" style="left:66.6%"></span></div>
+          <div class="tx3 mono" style="font-size:10px;margin-top:5px;display:flex;justify-content:space-between"><span>0</span><span>10 normal</span><span>15 waspada</span><span>20 loop</span><span>30m</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Ringkasan</h3>
+      <div class="tiles">
+        <div class="tile"><span>Total program</span><b id="sTotal">—</b></div>
+        <div class="tile"><span>Berjalan</span><b id="sElapsed">—</b></div>
+        <div class="tile"><span>Laju program</span><b id="sRate">—</b><small>1,00× = normal</small></div>
+        <div class="tile"><span>Tanpa progres</span><b id="sFrozen">—</b></div>
+        <div class="tile"><span>Remote</span><b id="sRc">—</b></div>
+        <div class="tile"><span>Siklus ke-</span><b id="sCount">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SENSOR ===================== -->
+  <section class="tab" id="t-sensor">
+    <div class="card"><h3>🔌 Dari mesin (LG ThinQ API) <span class="r" id="nApi"></span></h3><div id="sApi"></div></div>
+    <div class="card"><h3>🧠 Sensor turunan (dihitung monitor) <span class="r" id="nDer"></span></h3><div id="sDer"></div></div>
+    <div class="card"><h3>🩺 Diagnosa sensor error <span class="r" id="nDiag"></span></h3><div class="diag" id="diag"></div></div>
+    <div class="card"><h3>🛰️ Koneksi & monitor <span class="r" id="nCon"></span></h3><div id="sCon"></div></div>
+    <div class="card"><h3>📈 Sisa waktu & daya · 24 jam</h3><div class="chart" id="c24"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Sisa waktu</span><span><i style="background:var(--orange)"></i>Daya (estimasi)</span><span><i style="background:var(--critical);border-radius:50%"></i>Macet/error</span></div></div>
+    <div class="card"><details><summary>▸ Data mentah API (JSON)</summary><pre id="raw">—</pre></details></div>
+  </section>
+
+  <!-- ===================== BIAYA ===================== -->
+  <section class="tab" id="t-cost">
+    <div class="card">
+      <h3>💰 Siklus berjalan</h3>
+      <div class="row">
+        <div><div class="money" id="cMoney">Rp0</div><div class="tx2" style="font-size:12.5px" id="cKwh">—</div></div>
+        <div style="text-align:right"><div class="money" style="font-size:22px" id="cWater">0 L</div><div class="tx2" style="font-size:12.5px" id="cWaterRp">air</div></div>
+      </div>
+      <div id="cStages" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3>🧮 Simulasi biaya program</h3>
+      <div class="sim">
+        <span>Cuci + bilas + peras</span><b id="simWv">60 mnt</b>
+        <input type="range" id="simW" min="0" max="240" step="5" value="60" style="grid-column:1/-1">
+        <span>Pengeringan</span><b id="simDv">300 mnt</b>
+        <input type="range" id="simD" min="0" max="420" step="5" value="300" style="grid-column:1/-1">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="tile"><span>Cuci</span><b id="simWc">—</b></div>
+        <div class="tile"><span>Kering</span><b id="simDc">—</b></div>
+        <div class="tile"><span>Total</span><b id="simT">—</b></div>
+      </div>
+      <div class="note" id="simNote"></div>
+      <div class="btns" style="margin-top:10px"><button class="btn g" data-sim="60,0">Cuci saja 1j</button><button class="btn g" data-sim="14,0">Speed 14</button><button class="btn g" data-sim="60,339">Wash+Dry 6:39</button><button class="btn g" data-sim="0,120">Dry Only 2j</button></div>
+    </div>
+    <div class="card"><h3>📅 Biaya per siklus <span class="r" id="nCyc"></span></h3><div class="chart" id="cCyc"></div>
+      <div class="legend" id="stageLegend"></div></div>
+    <div class="card"><h3>🗓️ Bulan ini</h3>
+      <div class="tiles">
+        <div class="tile"><span>Siklus</span><b id="mN">0</b></div>
+        <div class="tile"><span>Energi</span><b id="mK">0 kWh</b></div>
+        <div class="tile"><span>Biaya</span><b id="mR">Rp0</b></div>
+      </div>
+      <div class="note" id="mNote"></div>
+      <div id="lgEnergy" class="note"></div>
+    </div>
+    <div class="card"><h3>⚙️ Tarif & model daya</h3>
+      <label class="fl">Golongan listrik PLN (tarif Okt–Des 2026)</label>
+      <select id="tariffSel">
+        <option value="415">R-1 450 VA subsidi · Rp415</option>
+        <option value="605">R-1 900 VA subsidi · Rp605</option>
+        <option value="1352">R-1 900 VA RTM · Rp1.352</option>
+        <option value="1444.70" selected>R-1 1.300–2.200 VA · Rp1.444,70</option>
+        <option value="1699.53">R-2/R-3 ≥3.500 VA · Rp1.699,53</option>
+        <option value="custom">Lainnya…</option>
+      </select>
+      <input type="number" id="tariffCustom" placeholder="Rp per kWh" style="display:none;margin-top:8px">
+      <label class="fl">Tarif air (Rp per m³, sesuaikan tagihan PAM)</label>
+      <input type="number" id="waterRp" value="7500">
+      <label class="fl">Model daya rata-rata per tahap (W) · label mesin: cuci 2000 W, kering 1500 W</label>
+      <div id="pmodel"></div>
+      <div class="btns" style="margin-top:10px"><button class="btn g" id="pmReset">Reset default</button><button class="btn p" id="pmSave">Simpan</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== RIWAYAT ===================== -->
+  <section class="tab" id="t-hist">
+    <div class="card"><h3>🧺 Riwayat siklus <span class="r" id="nHist"></span></h3><div id="cycles"></div></div>
+    <div class="card"><h3>🔔 Notifikasi terkirim</h3><div id="alerts"></div></div>
+  </section>
+
+  <!-- ===================== KONTROL ===================== -->
+  <section class="tab" id="t-ctl">
+    <div class="card">
+      <h3>🎛️ Kontrol jarak jauh</h3>
+      <div class="sl" style="border:0;padding-top:0"><div class="e">📶</div><div class="m"><div class="k">Remote control</div><div class="f" id="rcTxt">—</div></div><span class="chip n" id="rcChip">—</span></div>
+      <div class="btns" style="margin-top:8px">
+        <button class="btn p" data-cmd="START">▶ Start</button>
+        <button class="btn" data-cmd="STOP">⏸ Jeda</button>
+        <button class="btn" data-cmd="WAKE_UP">☀ Wake up</button>
+        <button class="btn d" data-cmd="POWER_OFF">⏻ Matikan</button>
+      </div>
+      <button class="btn g" id="refresh" style="width:100%;margin-top:10px">↻ Baca status sekarang</button>
+      <div class="note" id="ctlNote">Perintah dijalankan lewat GitHub Actions (±30–90 detik). Start/Jeda hanya diterima setelah <b>Remote Start</b> ditekan di mesin.</div>
+      <div class="note" id="lastCtl"></div>
+    </div>
+    <div class="card">
+      <h3>🔑 Token kontrol</h3>
+      <div class="note" style="margin-top:0">Fine-grained token GitHub untuk repo <span class="mono" id="repoName"></span>, izin <b>Actions: Read and write</b>. Disimpan di HP ini saja.</div>
+      <input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" style="margin-top:10px">
+      <div class="btns" style="margin-top:10px"><button class="btn p" id="saveTok">Simpan</button><button class="btn g" id="clearTok">Hapus</button></div>
+    </div>
+    <div class="card">
+      <h3>📲 Pasang di layar utama</h3>
+      <div class="note" style="margin-top:0">iPhone: buka di Safari → <b>Share</b> → <b>Add to Home Screen</b>. Android: menu ⋮ → <b>Install app</b>. Notifikasi push datang dari aplikasi <b>ntfy</b>.</div>
+    </div>
+  </section>
+</main>
+
+<nav><div class="in">
+  <button class="on" data-t="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2.5" width="16" height="19" rx="3.5"/><circle cx="12" cy="13.5" r="4.5"/><circle cx="7.5" cy="6" r=".8" fill="currentColor"/></svg>Live</button>
+  <button data-t="sensor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg>Sensor</button>
+  <button data-t="cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Biaya</button>
+  <button data-t="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Riwayat</button>
+  <button data-t="ctl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Kontrol</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+// ------------------------------------------------------------ config
+const qs = new URLSearchParams(location.search);
+const DATA_REPO = qs.get('repo') || 'laucan8/lg-washer-monitor';
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem('cuci_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('cuci_' + k, JSON.stringify(v)); } catch (e) {} } };
+const DEFAULT_PM = {DETECTING:60,RUNNING:450,RINSING:120,SPINNING:350,DRYING:1250,COOL_DOWN:150,REFRESHING:900,PAUSE:5,RINSE_HOLD:5};
+const WATER_LPM = {DETECTING:1.5,RUNNING:.6,RINSING:1.6,SPINNING:0,DRYING:.35};
+let PM = Object.assign({}, DEFAULT_PM, store.get('pm', {}));
+let TARIFF = store.get('tariff', 1444.70), WATER_RP = store.get('water', 7500), token = store.get('tok', '');
+const STAGES = [['DETECTING','Deteksi'],['RUNNING','Cuci'],['RINSING','Bilas'],['SPINNING','Peras'],['DRYING','Kering'],['END','Selesai']];
+const STAGE_NAME = {DETECTING:'Deteksi/isi air',RUNNING:'Cuci',RINSING:'Bilas',SPINNING:'Peras',DRYING:'Kering',COOL_DOWN:'Pendinginan',REFRESHING:'Steam',PAUSE:'Jeda',RINSE_HOLD:'Tahan bilas',ERROR:'Error'};
+const STAGE_COLOR = {DETECTING:'#00a888',RUNNING:'#338ced',RINSING:'#9887ef',SPINNING:'#e24d8b',DRYING:'#e76624',COOL_DOWN:'#d28e05',REFRESHING:'#0aac23',PAUSE:'#667089',RINSE_HOLD:'#667089',ERROR:'#dc3c3d'};
+const ACTIVE = ['DETECTING','RUNNING','RINSING','SPINNING','DRYING','COOL_DOWN','REFRESHING'];
+const ERR = {WATER_SUPPLY_ERROR:['IE','Suplai air'],WATER_LEVEL_SENSOR_ERROR:['PE','Sensor level air'],WATER_DRAIN_ERROR:['OE','Pembuangan'],OVERFILL_ERROR:['FE','Kelebihan air'],OUT_OF_BALANCE_ERROR:['UE','Keseimbangan'],DOOR_OPEN_ERROR:['dE','Pintu terbuka'],UNABLE_TO_LOCK_ERROR:['dL','Kunci pintu'],TEMPERATURE_SENSOR_ERROR:['tE','Sensor suhu'],LOCKED_MOTOR_ERROR:['LE','Motor'],POWER_FAIL_ERROR:['PF','Listrik']};
+const HEALTH = {OK:['','●','Normal'],SLOW:['s','⏱','Lebih lama'],STUCK:['c','⟳','Macet'],ERROR:['c','⚠','Error'],OFFLINE:['w','⦸','Tidak terbaca']};
+
+// ------------------------------------------------------------ format
+const nf = new Intl.NumberFormat('id-ID');
+const rp = v => 'Rp' + nf.format(Math.round(v || 0));
+const kwh = wh => (wh / 1000).toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kWh';
+const fm = m => m == null || isNaN(m) ? '—' : (m >= 60 ? `${Math.floor(m / 60)}j ${String(Math.round(m % 60)).padStart(2, '0')}m` : `${Math.round(m)}m`);
+const ft = s => s ? new Date(s).toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'}) : '—';
+const fdt = s => s ? new Date(s).toLocaleString('id-ID', {day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'}) : '—';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
+
+// ------------------------------------------------------------ energy model
+const stageWh = sm => Object.entries(sm || {}).reduce((a, [k, v]) => a + (PM[k] ?? 5) * v / 60, 0);
+const stageWater = sm => Object.entries(sm || {}).reduce((a, [k, v]) => a + (WATER_LPM[k] || 0) * v, 0);
+function liveCycle(s) {
+  const c = s && s.cycle; if (!c) return null;
+  const sm = Object.assign({}, c.stage_min);
+  if (ACTIVE.includes(s.run_state) || s.run_state === 'PAUSE') {
+    const extra = Math.min(15, Math.max(0, (Date.now() - new Date(s.updated)) / 60000));
+    sm[s.run_state] = (sm[s.run_state] || 0) + extra;
+  }
+  const wh = stageWh(sm), water = stageWater(sm);
+  return {sm, wh, water, cost: wh / 1000 * TARIFF, waterCost: water / 1000 * WATER_RP};
+}
+
+// ------------------------------------------------------------ data
+let S = null, HIST = [], CYC = [], ALERTS = [], ENERGY = null;
+async function getFile(name) {
+  if (token) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${DATA_REPO}/contents/${name}?ref=data&t=${Date.now()}`, {headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw+json'}, cache: 'no-store'});
+      if (r.ok) return r.json();
+    } catch (e) {}
+  }
+  const r = await fetch(`https://raw.githubusercontent.com/${DATA_REPO}/data/${name}?t=${Date.now()}`, {cache: 'no-store'});
+  if (!r.ok) throw new Error(name + ' ' + r.status);
+  return r.json();
+}
+async function load() {
+  const res = await Promise.allSettled(['status.json', 'history.json', 'cycles.json', 'alerts.json', 'energy.json'].map(getFile));
+  if (res[0].status === 'fulfilled') S = res[0].value;
+  HIST = res[1].value || HIST; CYC = res[2].value || CYC; ALERTS = res[3].value || ALERTS; ENERGY = res[4].value || ENERGY;
+  if (!S) { $('stage').textContent = 'Menunggu data monitor'; $('upd').textContent = 'belum ada data'; $('dot').className = 'dot st'; return; }
+  render();
+}
+
+// ------------------------------------------------------------ render
+function render() {
+  const s = S, run = s.run_state || '';
+  const h = HEALTH[s.health] || HEALTH.OFFLINE;
+  $('health').className = 'pill ' + h[0]; $('health').textContent = `${h[1]} ${h[2]}`;
+  const SHORT = {DETECTING:'Deteksi & isi air',RUNNING:'Mencuci',RINSING:'Membilas',SPINNING:'Memeras',DRYING:'Mengeringkan',COOL_DOWN:'Pendinginan',REFRESHING:'Steam refresh',PAUSE:'Dijeda',RINSE_HOLD:'Tahan bilas',END:'Selesai',POWER_OFF:'Mati',INITIAL:'Standby',ERROR:'Error'};
+  $('stage').textContent = SHORT[run] || s.run_state_id || (s.health === 'OFFLINE' ? 'Tidak terhubung' : '—');
+  const act = ACTIVE.includes(run) || run === 'PAUSE' || run === 'RINSE_HOLD';
+  $('sub').textContent = s.health === 'OFFLINE' ? (s.error_msg || '') : act ? `Mulai ${ft(s.cycle && s.cycle.start || s.cycle_start)}${s.cycle && s.cycle.partial ? ' (monitor bergabung di tengah)' : ''}` : run === 'END' ? 'Selesai — angkat cucian' : 'Mesin standby';
+  // countdown
+  if (act) { const m = s.remain_min || 0; $('remain').textContent = m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}` : m; $('remainU').textContent = m >= 60 ? 'jam' : 'menit lagi'; }
+  else { $('remain').textContent = run === 'END' ? '✓' : '—'; $('remainU').textContent = ''; }
+  $('eta').textContent = s.eta ? `perkiraan selesai ${ft(s.eta)}` : '';
+  const pct = s.total_min ? Math.max(0, Math.min(1, 1 - s.remain_min / s.total_min)) : (run === 'END' ? 1 : 0);
+  $('prog').style.width = (pct * 100).toFixed(1) + '%';
+  const idx = STAGES.findIndex(x => x[0] === run);
+  $('steps').innerHTML = STAGES.map((x, i) => `<div class="${idx > i || run === 'END' ? 'd' : ''} ${idx === i ? 'n' : ''}"><i></i><span>${x[1]}</span></div>`).join('');
+  // live dot
+  const age = (Date.now() - new Date(s.updated)) / 60000;
+  $('upd').textContent = `${ft(s.updated)} · ${age < 1 ? 'baru saja' : Math.round(age) + 'm lalu'}`;
+  $('dot').className = 'dot' + (s.health === 'OFFLINE' ? ' off' : age > 15 ? ' st' : '');
+  // washer animation state
+  W.set(run, s);
+  banner(s);
+  renderEnergy();
+  renderLoop(s);
+  // summary
+  $('sTotal').textContent = fm(s.total_min);
+  $('sElapsed').textContent = fm(s.cycle_elapsed_min);
+  $('sRate').textContent = s.progress_rate != null ? s.progress_rate.toFixed(2).replace('.', ',') + '×' : '—';
+  $('sFrozen').textContent = s.no_progress_min != null ? Math.round(s.no_progress_min) + 'm' : '—';
+  $('sRc').textContent = s.remote_control == null ? '—' : s.remote_control ? 'Aktif' : 'Off';
+  $('sCount').textContent = s.cycle_count ?? '—';
+  renderSensors(s, age);
+  renderChart24();
+  renderCost();
+  renderHistory();
+  renderCtl(s);
+  $('raw').textContent = JSON.stringify({state: s.raw, profile: s.profile, cycle: s.cycle, loop_sensor: s.loop_sensor, energy_lg: ENERGY}, null, 2);
+}
+
+function banner(s) {
+  const b = $('banner'); b.className = 'banner';
+  const ls = s.loop_sensor || {};
+  if (s.health === 'ERROR') { b.classList.add('on'); b.innerHTML = `<b>⚠ Mesin melaporkan error</b>` + (s.errors || []).map(e => `<p><b style="display:inline">${esc(e.panel)}</b> · ${esc(e.info)}</p>`).join(''); }
+  else if (s.health === 'STUCK' || ls.status === 'LOOP' || ls.status === 'WASPADA') {
+    b.classList.add('on'); if (s.health !== 'STUCK' && ls.status === 'WASPADA') b.classList.add('w');
+    b.innerHTML = `<b>💧 Kemungkinan loop isi air ke laci deterjen</b><p>Tahap "${esc(s.run_state_id)}" sudah ${Math.round(ls.detect_min || s.no_progress_min || 0)} menit tanpa progres (normal &lt; 10 menit).</p>
+      <ol><li>Angkat ujung selang buang lebih tinggi dari mesin. Kalau timer jalan → siphoning, pasang selang 60–100 cm + celah udara.</li><li>Banyak busa? Kurangi deterjen (pakai deterjen front loader), jalankan Rinse+Spin.</li><li>Masih berulang → Smart Diagnosis di ThinQ, panggil servis (sensor/selang tekanan).</li></ol>`;
+  } else if (s.health === 'SLOW') { b.classList.add('on', 'w'); b.innerHTML = `<b>⏱ Siklus lebih lama dari jadwal</b><p>Berjalan ${fm(s.cycle_elapsed_min)} dari program ${fm(s.total_min)}.</p>`; }
+  else if (s.health === 'OFFLINE') { b.classList.add('on', 'w'); b.innerHTML = `<b>⦸ Status mesin tidak terbaca</b><p>${esc(s.error_msg || '')}</p>`; }
+}
+
+// animated counters
+const anim = {};
+function tween(id, to, fmt, dur = 900) {
+  const el = $(id); const from = anim[id] ?? 0; anim[id] = to; const t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function renderEnergy() {
+  const s = S, run = s.run_state, lc = liveCycle(s);
+  const w = ACTIVE.includes(run) ? (PM[run] ?? 0) : (run === 'PAUSE' ? PM.PAUSE : 1);
+  const frac = Math.min(1, w / 2000);
+  $('garc').style.strokeDashoffset = (188.5 * (1 - frac)).toFixed(1);
+  $('needle').style.transform = `rotate(${-90 + 180 * frac}deg)`;
+  tween('gW', w, v => nf.format(Math.round(v)) + ' W');
+  if (lc) {
+    tween('money', lc.cost + lc.waterCost, rp);
+    $('kwh').textContent = `listrik ${kwh(lc.wh)} (${rp(lc.cost)}) · air ±${Math.round(lc.water)} L (${rp(lc.waterCost)})`;
+  } else { $('money').textContent = rp(0); $('kwh').textContent = s.last_cycle ? `Siklus terakhir: ${kwh(s.last_cycle.energy_wh)} · ${rp(s.last_cycle.cost_rp)}` : 'Tidak ada siklus berjalan'; }
+  $('rate').textContent = `Tarif ${rp(TARIFF)}/kWh${s.cycle && s.cycle.partial ? ' · sebagian siklus tidak terekam' : ''}`;
+  $('tW').textContent = nf.format(w) + ' W';
+  $('tRph').textContent = rp(w / 1000 * TARIFF);
+  const done = CYC.filter(c => c.outcome === 'selesai' && !c.partial);
+  if (done.length) { const avg = done.reduce((a, c) => a + stageWh(c.stage_min) / 1000 * TARIFF, 0) / done.length; $('tAvg').textContent = rp(avg); $('tAvgN').textContent = `${done.length} siklus`; }
+  else { $('tAvg').textContent = '—'; $('tAvgN').textContent = 'belum ada'; }
+}
+function renderLoop(s) {
+  const ls = s.loop_sensor || {}; const d = ls.detect_min || 0, last = ls.last_detect_min;
+  const st = ls.status || 'NORMAL';
+  const map = {NORMAL: ['', 'Normal'], PERHATIAN: ['w', 'Perhatian'], WASPADA: ['w', 'Waspada'], LOOP: ['c', 'LOOP']};
+  $('loopChip').innerHTML = `<span class="chip ${map[st][0]}">${map[st][1]}</span>`;
+  const bar = $('loopBar'); bar.style.width = Math.min(100, d / 30 * 100) + '%';
+  bar.style.background = d >= 20 ? 'var(--critical)' : d >= 15 ? 'var(--warning)' : d >= 10 ? 'var(--yellow)' : 'var(--aqua)';
+  if (s.run_state === 'DETECTING') { $('loopTitle').textContent = `Isi air awal: ${Math.round(d)} menit`; $('loopText').textContent = d < 10 ? 'Masih dalam batas normal (< 10 mnt).' : 'Lebih lama dari normal: air bisa terus masuk ke laci deterjen tanpa tertahan di tabung.'; }
+  else { $('loopTitle').textContent = last != null ? `Isi air awal terakhir: ${Math.round(last)} menit` : 'Tidak sedang di tahap isi air'; $('loopText').textContent = (ls.timer_started === false ? 'Timer belum mulai turun. ' : '') + 'Sensor aktif saat tahap deteksi beban/isi air awal.'; }
+}
+
+function sl(e, k, f, v, sub, chip) {
+  return `<div class="sl"><div class="e">${e}</div><div class="m"><div class="k">${esc(k)}</div><div class="f">${esc(f)}</div></div>${chip ? `<span class="chip ${chip[0]}">${esc(chip[1])}</span>` : ''}<div class="v">${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
+}
+function renderSensors(s, age) {
+  const raw = s.raw || {}, tm = raw.timer || {}, prof = (s.profile && s.profile.properties) || {};
+  const ops = (prof['operation.washerOperationMode'] && prof['operation.washerOperationMode'].value && prof['operation.washerOperationMode'].value.w) || [];
+  const states = (prof['runState.currentState'] && prof['runState.currentState'].value && prof['runState.currentState'].value.r) || [];
+  const api = [
+    sl('🌀', 'Tahap siklus', 'runState.currentState', s.run_state_id || '—', s.run_state),
+    sl('⏳', 'Sisa jam', 'timer.remainHour', tm.remainHour ?? '—'),
+    sl('⏳', 'Sisa menit', 'timer.remainMinute', tm.remainMinute ?? '—'),
+    sl('🧮', 'Total jam', 'timer.totalHour', tm.totalHour ?? '—'),
+    sl('🧮', 'Total menit', 'timer.totalMinute', tm.totalMinute ?? '—'),
+    sl('📅', 'Delay end (jam)', 'timer.relativeHourToStop', tm.relativeHourToStop ?? '—'),
+    sl('📅', 'Delay end (menit)', 'timer.relativeMinuteToStop', tm.relativeMinuteToStop ?? '—'),
+    sl('📶', 'Remote control', 'remoteControlEnable.remoteControlEnabled', s.remote_control ? 'Aktif' : 'Nonaktif', null, s.remote_control ? ['', 'ON'] : ['n', 'OFF']),
+    sl('🔢', 'Jumlah siklus seumur mesin', 'cycle.cycleCount', s.cycle_count ?? '—'),
+    sl('🧴', 'Setelan deterjen', 'detergent.detergentSetting', prof['detergent.detergentSetting'] || '—'),
+    sl('📍', 'Lokasi', 'location.locationName', s.location || '—'),
+    sl('🎛️', 'Perintah didukung', 'operation.washerOperationMode', ops.length + ' perintah', ops.join(' · ')),
+    sl('📋', 'Status yang dikenali', 'runState enum', states.length + ' status'),
+    sl('⚠️', 'Error aktif', 'error', (s.errors || []).length ? s.errors.map(e => e.panel).join(', ') : 'Tidak ada', null, (s.errors || []).length ? ['c', 'ERROR'] : ['', 'OK']),
+  ];
+  $('sApi').innerHTML = api.join(''); $('nApi').textContent = api.length + ' data';
+  const ls = s.loop_sensor || {}, lc = liveCycle(s), c = s.cycle || {};
+  const der = [
+    sl('💧', 'Loop isi air (deteksi)', 'loop_sensor.detect_min', fm(ls.detect_min || 0), `status ${ls.status || '—'}`, ls.status === 'NORMAL' || !ls.status ? ['', 'OK'] : ls.status === 'LOOP' ? ['c', 'LOOP'] : ['w', ls.status]),
+    sl('💧', 'Isi air awal siklus lalu', 'loop_sensor.last_detect_min', ls.last_detect_min != null ? fm(ls.last_detect_min) : '—'),
+    sl('⏱️', 'Timer sudah berjalan', 'loop_sensor.timer_started', ls.timer_started === false ? 'Belum' : 'Ya', null, ls.timer_started === false ? ['w', '!'] : ['', 'OK']),
+    sl('🛑', 'Tanpa progres', 'no_progress_min', fm(s.no_progress_min), `batas ${s.stuck_threshold_min || 20} mnt`, (s.no_progress_min || 0) >= (s.stuck_threshold_min || 20) ? ['c', 'MACET'] : ['', 'OK']),
+    sl('🏎️', 'Laju program', 'progress_rate', s.progress_rate != null ? s.progress_rate.toFixed(2) + '×' : '—', 'menit program / menit nyata'),
+    sl('▶️', 'Mulai siklus', 'cycle.start', ft(c.start), c.partial ? 'monitor bergabung di tengah' : ''),
+    sl('⌛', 'Durasi berjalan', 'cycle_elapsed_min', fm(s.cycle_elapsed_min)),
+    sl('🕐', 'Perkiraan selesai', 'eta', s.eta ? ft(s.eta) : '—'),
+    sl('📈', 'Progres', 'derived', s.total_min ? Math.round((1 - s.remain_min / s.total_min) * 100) + '%' : '—'),
+    sl('⚡', 'Daya tahap (estimasi)', 'power_model[runState]', nf.format(ACTIVE.includes(s.run_state) ? PM[s.run_state] : 1) + ' W'),
+    sl('🔋', 'Energi siklus ini', 'Σ stage_min × W', lc ? kwh(lc.wh) : '—'),
+    sl('💸', 'Biaya listrik siklus', 'energi × tarif', lc ? rp(lc.cost) : '—'),
+    sl('🚿', 'Air siklus (estimasi)', 'Σ stage_min × L/mnt', lc ? Math.round(lc.water) + ' L' : '—', lc ? rp(lc.waterCost) : ''),
+    ...Object.entries(c.stage_min || {}).map(([k, v]) => sl('🟦', 'Durasi ' + (STAGE_NAME[k] || k), 'cycle.stage_min.' + k, fm(v))),
+    sl('🔁', 'Mulai ulang dari siklus batal', 'cycle.restart_of', c.restart_of || 'Tidak'),
+    sl('🌙', 'Standby terakumulasi', 'standby_wh', kwh(s.standby_wh || 0)),
+    sl('🧾', 'Anomali siklus ini', 'cycle.anomalies', (c.anomalies || []).length + ' catatan', (c.anomalies || []).join(' · ')),
+  ];
+  $('sDer').innerHTML = der.join(''); $('nDer').textContent = der.length + ' data';
+  const list = (s.profile && s.profile.errors && s.profile.errors.length) ? s.profile.errors : Object.keys(ERR);
+  const actv = new Set((s.errors || []).map(e => e.code));
+  $('nDiag').textContent = actv.size ? actv.size + ' error' : `${list.length}/${list.length} normal`;
+  $('diag').innerHTML = list.map(code => { const [p, n] = ERR[code] || ['?', code], bad = actv.has(code); return `<div class="dg ${bad ? 'bad' : ''}"><div class="c">${p}</div><div><div class="n">${esc(n)}</div><div class="st">${bad ? 'ERROR' : 'Normal'}</div></div></div>`; }).join('');
+  const notif = (s.profile && s.profile.notifications && s.profile.notifications.push) || [];
+  const con = [
+    sl('🕒', 'Pembacaan terakhir', 'status.updated', ft(s.updated), age < 1 ? 'baru saja' : Math.round(age) + ' mnt lalu', age > 15 ? ['w', 'LAMA'] : ['', 'LIVE']),
+    sl('⚡', 'Latensi API LG', 'api.latency_ms', s.api ? s.api.latency_ms + ' ms' : '—'),
+    sl('🌏', 'Server API', 'api.base', s.api ? s.api.base.replace('https://', '') : '—', s.api ? 'negara ' + s.api.country : ''),
+    sl('🔁', 'Total pembacaan', 'api.polls', s.api ? nf.format(s.api.polls) : '—', 'oleh ' + (s.source || '—')),
+    sl('🏷️', 'Model ThinQ', 'deviceInfo.modelName', s.device ? s.device.model : '—', s.device ? s.device.type : ''),
+    sl('🆔', 'Device ID', 'deviceId', s.device_id ? s.device_id.slice(0, 12) + '…' : '—', 'reportable: ' + s.reportable),
+    sl('🔔', 'Push LG didukung', 'profile.notification.push', notif.length + ' jenis', notif.join(', ')),
+    sl('📊', 'Data energi LG', 'energy.json', ENERGY ? (ENERGY.ok ? 'Tersedia' : 'Belum') : '—', ENERGY && !ENERGY.ok ? 'token perlu izin Energy' : '', ENERGY && ENERGY.ok ? ['', 'OK'] : ['n', 'OFF']),
+  ];
+  $('sCon').innerHTML = con.join(''); $('nCon').textContent = con.length + ' data';
+}
+
+// ------------------------------------------------------------ charts
+function renderChart24() {
+  const el = $('c24'), cutoff = Date.now() - 24 * 3600e3;
+  const pts = HIST.filter(h => new Date(h.t) >= cutoff).map(h => ({...h, x: +new Date(h.t), p: h.p != null ? h.p : (PM[h.s] ?? 1)}));
+  if (pts.length < 2) { el.innerHTML = '<div class="empty">Grafik muncul setelah beberapa pembacaan.</div>'; return; }
+  const W = Math.max(300, el.clientWidth || 340), H = 190, L = 40, R = 40, T = 10, B = 24;
+  const x0 = pts[0].x, x1 = pts[pts.length - 1].x;
+  const ymax = Math.max(60, ...pts.map(p => p.r || 0)), yS = Math.ceil(ymax / 4 / 30) * 30, yT = yS * 4;
+  const X = v => L + (W - L - R) * (v - x0) / ((x1 - x0) || 1), Y = v => T + (H - T - B) * (1 - v / yT), Yp = v => T + (H - T - B) * (1 - v / 2000);
+  let g = '';
+  for (let v = 0; v <= yT; v += yS) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1c2333"/><text x="${L - 6}" y="${Y(v) + 3}" text-anchor="end" font-size="9.5" fill="#667089">${fm(v)}</text>`;
+  [0, 1000, 2000].forEach(v => g += `<text x="${W - R + 6}" y="${Yp(v) + 3}" font-size="9.5" fill="#667089">${v ? v / 1000 + 'kW' : '0'}</text>`);
+  for (let i = 0; i <= 3; i++) { const v = x0 + (x1 - x0) * i / 3; g += `<text x="${X(v)}" y="${H - 6}" text-anchor="${i ? i === 3 ? 'end' : 'middle' : 'start'}" font-size="9.5" fill="#667089">${ft(v)}</text>`; }
+  let pw = '', d = '', pen = false, mk = '';
+  pts.forEach((p, i) => { const nx = i < pts.length - 1 ? X(pts[i + 1].x) : X(p.x); pw += `${i ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Yp(p.p).toFixed(1)} L${nx.toFixed(1)} ${Yp(p.p).toFixed(1)}`; });
+  const area = pw + ` L${X(x1)} ${Yp(0)} L${X(x0)} ${Yp(0)}Z`;
+  pts.forEach(p => { if (p.r == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.r).toFixed(1); pen = true; if (p.h === 'STUCK' || p.h === 'ERROR') mk += `<circle cx="${X(p.x)}" cy="${Y(p.r)}" r="4" fill="#dc3c3d" stroke="#121722" stroke-width="2"/>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}<path d="${area}" fill="#e76624" opacity=".16"/><path d="${pw}" fill="none" stroke="#e76624" stroke-width="1.5" opacity=".9"/>
+    <path d="${d}" fill="none" stroke="#338ced" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" class="draw"/>${mk}
+    <line id="xh" y1="${T}" y2="${H - B}" stroke="#667089" stroke-dasharray="3 3" visibility="hidden"/><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/></svg><div class="tip" id="tip24"></div>`;
+  const path = el.querySelector('.draw'); try { const len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len; path.getBoundingClientRect(); path.style.transition = 'stroke-dashoffset 1.4s ease'; path.style.strokeDashoffset = 0; } catch (e) {}
+  hover(el, pts, X, W, p => `<b>${ft(p.t)}</b> · ${esc(STAGE_NAME[p.s] || p.s)}<br>Sisa ${fm(p.r)} · ${nf.format(p.p)} W`, 'tip24');
+}
+function hover(el, pts, X, W, html, tipId) {
+  const svg = el.querySelector('svg'), tip = $(tipId), xh = svg.querySelector('#xh');
+  const mv = ev => {
+    const r = svg.getBoundingClientRect(), cx = (ev.touches ? ev.touches[0].clientX : ev.clientX), sx = (cx - r.left) * W / r.width;
+    let b = pts[0]; for (const p of pts) if (Math.abs(X(p.x) - sx) < Math.abs(X(b.x) - sx)) b = p;
+    if (xh) { xh.setAttribute('x1', X(b.x)); xh.setAttribute('x2', X(b.x)); xh.setAttribute('visibility', 'visible'); }
+    tip.style.display = 'block'; tip.innerHTML = html(b);
+    const px = X(b.x) * r.width / W; tip.style.left = Math.min(Math.max(px - 60, 0), r.width - 140) + 'px'; tip.style.top = '-8px';
+  };
+  svg.addEventListener('pointermove', mv); svg.addEventListener('touchmove', mv, {passive: true});
+  svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; if (xh) xh.setAttribute('visibility', 'hidden'); });
+}
+function renderCost() {
+  const lc = liveCycle(S);
+  if (lc) {
+    tween('cMoney', lc.cost, rp); $('cKwh').textContent = kwh(lc.wh) + ' · listrik';
+    $('cWater').textContent = Math.round(lc.water) + ' L'; $('cWaterRp').textContent = 'air ≈ ' + rp(lc.waterCost);
+    const rows = Object.entries(lc.sm).filter(([, v]) => v > 0.05), mx = Math.max(1, ...rows.map(([k, v]) => (PM[k] ?? 5) * v));
+    $('cStages').innerHTML = rows.map(([k, v]) => { const wh = (PM[k] ?? 5) * v / 60; return `<div class="hbar"><span>${STAGE_NAME[k] || k}<br><small class="tx3">${fm(v)}</small></span><div class="t"><i style="width:${(PM[k] ?? 5) * v / mx * 100}%;background:${STAGE_COLOR[k] || '#667089'}"></i></div><b>${rp(wh / 1000 * TARIFF)}</b></div>`; }).join('') || '<div class="empty">Belum ada tahap terekam.</div>';
+  } else { $('cMoney').textContent = rp(0); $('cKwh').textContent = 'Tidak ada siklus berjalan'; $('cWater').textContent = '0 L'; $('cWaterRp').textContent = 'air'; $('cStages').innerHTML = ''; }
+  sim();
+  // per-cycle stacked bars
+  const el = $('cCyc'), cyc = CYC.slice(0, 14).reverse();
+  $('nCyc').textContent = CYC.length + ' siklus';
+  const used = new Set(); cyc.forEach(c => Object.keys(c.stage_min || {}).forEach(k => used.add(k)));
+  $('stageLegend').innerHTML = [...used].map(k => `<span><i style="background:${STAGE_COLOR[k] || '#667089'}"></i>${STAGE_NAME[k] || k}</span>`).join('');
+  if (!cyc.length) { el.innerHTML = '<div class="empty">Belum ada siklus selesai terekam. Grafik terisi otomatis setiap kali mencuci.</div>'; }
+  else {
+    const W = Math.max(300, el.clientWidth || 340), H = 180, L = 44, R = 6, T = 14, B = 26, n = cyc.length;
+    const costs = cyc.map(c => stageWh(c.stage_min) / 1000 * TARIFF), mx = Math.ceil(Math.max(500, ...costs) * 1.1 / 500) * 500;
+    const bw = Math.min(28, (W - L - R) / n - 2), Y = v => T + (H - T - B) * (1 - v / mx);
+    let g = '';
+    [0, .5, 1].forEach(f => g += `<line x1="${L}" x2="${W - R}" y1="${Y(mx * f)}" y2="${Y(mx * f)}" stroke="#1c2333"/><text x="${L - 6}" y="${Y(mx * f) + 3}" text-anchor="end" font-size="9.5" fill="#667089">${rp(mx * f)}</text>`);
+    cyc.forEach((c, i) => {
+      const cx = L + (W - L - R) * (i + .5) / n; let y = Y(0);
+      Object.entries(c.stage_min || {}).forEach(([k, v]) => { const val = (PM[k] ?? 5) * v / 60 / 1000 * TARIFF, hh = Y(0) - Y(val); if (hh < .3) return; y -= hh; g += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(0, hh - 1.5)}" fill="${STAGE_COLOR[k] || '#667089'}" rx="2"><animate attributeName="height" from="0" to="${Math.max(0, hh - 1.5)}" dur=".7s" fill="freeze"/></rect>`; });
+      if (c.outcome !== 'selesai') g += `<text x="${cx}" y="${y - 4}" text-anchor="middle" font-size="10" fill="#fbb315">✕</text>`;
+      if (n <= 8 || i % 2 === 0) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#667089">${new Date(c.start).toLocaleDateString('id-ID', {day: '2-digit', month: '2-digit'})}</text>`;
+    });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  }
+  // month
+  const now = new Date(), mC = CYC.filter(c => { const d = new Date(c.start); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+  const mWh = mC.reduce((a, c) => a + stageWh(c.stage_min), 0) + (S.standby_wh || 0);
+  $('mN').textContent = mC.length; $('mK').textContent = kwh(mWh); $('mR').textContent = rp(mWh / 1000 * TARIFF);
+  const dry = mC.reduce((a, c) => a + (PM.DRYING * (c.stage_min.DRYING || 0) / 60), 0);
+  $('mNote').textContent = mC.length ? `Pengeringan = ${Math.round(dry / Math.max(1, mWh) * 100)}% dari energi bulan ini. ${mC.filter(c => c.outcome !== 'selesai').length} siklus dihentikan.` : 'Belum ada siklus bulan ini.';
+  $('lgEnergy').innerHTML = ENERGY && ENERGY.ok ? '✅ Data energi resmi dari LG tersedia (lihat Sensor → data mentah).' : 'ℹ️ Angka di atas <b>estimasi</b> dari durasi tiap tahap × model daya. Supaya bisa dibandingkan dengan meteran LG, buat token baru dengan izin <b>Device Energy Consumption Inquiry</b>.';
+}
+function sim() {
+  const w = +$('simW').value, d = +$('simD').value;
+  $('simWv').textContent = fm(w); $('simDv').textContent = fm(d);
+  // wash split: 15% detect, 55% wash, 20% rinse, 10% spin
+  const wWh = w / 60 * (PM.DETECTING * .15 + PM.RUNNING * .55 + PM.RINSING * .2 + PM.SPINNING * .1), dWh = d / 60 * (PM.DRYING * .92 + PM.COOL_DOWN * .08);
+  const wc = wWh / 1000 * TARIFF, dc = dWh / 1000 * TARIFF;
+  $('simWc').textContent = rp(wc); $('simDc').textContent = rp(dc); $('simT').textContent = rp(wc + dc);
+  $('simNote').innerHTML = `≈ <b>${kwh(wWh + dWh)}</b>. ${d ? `Pengeringan menyumbang <b>${Math.round(dc / Math.max(1, wc + dc) * 100)}%</b> biaya. Jemur alami menghemat ±${rp(dc)} per siklus.` : 'Tanpa pengeringan.'}`;
+}
+document.querySelectorAll('[data-sim]').forEach(b => b.addEventListener('click', () => { const [w, d] = b.dataset.sim.split(','); $('simW').value = w; $('simD').value = d; sim(); }));
+['simW', 'simD'].forEach(id => $(id).addEventListener('input', sim));
+
+function renderHistory() {
+  $('nHist').textContent = CYC.length + ' siklus';
+  $('cycles').innerHTML = CYC.length ? CYC.slice(0, 30).map(c => {
+    const tot = Object.values(c.stage_min || {}).reduce((a, b) => a + b, 0) || 1, wh = stageWh(c.stage_min);
+    const ok = c.outcome === 'selesai';
+    return `<div class="cy"><div class="h"><span class="chip ${ok ? '' : 'w'}">${ok ? '✓ Selesai' : '✕ Dihentikan'}</span><b>${fdt(c.start)}</b><span class="r">${rp(wh / 1000 * TARIFF)}</span></div>
+      <div class="bar">${Object.entries(c.stage_min || {}).map(([k, v]) => `<i style="width:${v / tot * 100}%;background:${STAGE_COLOR[k] || '#667089'}" title="${STAGE_NAME[k] || k} ${fm(v)}"></i>`).join('')}</div>
+      <div class="meta">${fm(c.duration_min)} · ${kwh(wh)} · air ±${Math.round(stageWater(c.stage_min))} L · program ${fm(c.program_min)}${c.partial ? ' · sebagian' : ''}</div>
+      ${(c.anomalies || []).map(a => `<div class="an">⚠ ${esc(a)}</div>`).join('')}</div>`;
+  }).join('') : '<div class="empty">Belum ada siklus terekam. Setiap cucian akan tercatat lengkap: durasi tiap tahap, energi, biaya, air, dan anomali (loop isi air, dihentikan, mulai ulang).</div>';
+  $('alerts').innerHTML = ALERTS.length ? ALERTS.slice(0, 25).map(a => `<div class="ev"><time>${fdt(a.at)}</time><div><b>${esc(a.title)}</b><div class="tx2">${esc(a.msg)}</div></div></div>`).join('') : '<div class="empty">Belum ada notifikasi.</div>';
+}
+function renderCtl(s) {
+  $('rcChip').className = 'chip ' + (s.remote_control ? '' : 'n'); $('rcChip').textContent = s.remote_control ? 'AKTIF' : 'OFF';
+  $('rcTxt').textContent = s.remote_control ? 'Siap menerima Start/Jeda' : 'Tekan Remote Start di mesin dulu';
+  const c = s.last_control; $('lastCtl').innerHTML = c ? `Terakhir: <b>${esc(c.cmd)}</b> · ${fdt(c.at)} · ${c.ok ? '✅ diterima' : '❌ ' + esc(c.error)}` : '';
+}
+
+// ------------------------------------------------------------ washer animation
+const W = (() => {
+  const NS = 'http://www.w3.org/2000/svg', cx = 150, cy = 212, R = 74;
+  const drum = $('drum'), clothes = $('clothes'), bubbles = $('bubbles');
+  // drum perforation
+  for (let ring = 0; ring < 3; ring++) for (let i = 0; i < 18 + ring * 6; i++) {
+    const a = i / (18 + ring * 6) * Math.PI * 2, r = 28 + ring * 15, c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', cx + Math.cos(a) * r); c.setAttribute('cy', cy + Math.sin(a) * r); c.setAttribute('r', 1.6); c.setAttribute('fill', '#2b3446'); drum.appendChild(c);
+  }
+  for (let i = 0; i < 3; i++) { const p = document.createElementNS(NS, 'path'), a = i * 120 * Math.PI / 180;
+    p.setAttribute('d', `M${cx + Math.cos(a) * 60} ${cy + Math.sin(a) * 60} L${cx + Math.cos(a) * 72} ${cy + Math.sin(a) * 72}`); p.setAttribute('stroke', '#3a4558'); p.setAttribute('stroke-width', 9); p.setAttribute('stroke-linecap', 'round'); drum.appendChild(p); }
+  const CL = [['#e24d8b', 15, 0], ['#66b3ff', 13, 1.7], ['#f2f4f8', 12, 3.1], ['#d28e05', 11, 4.4], ['#9887ef', 12, 5.5]].map(([col, size, ph]) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${-size} 0 C${-size} ${-size * .9} ${size * .6} ${-size} ${size} ${-size * .2} C${size * 1.1} ${size * .6} ${-size * .2} ${size} ${-size} 0Z`);
+    p.setAttribute('fill', col); p.setAttribute('opacity', '.9'); clothes.appendChild(p); return {p, ph, size};
+  });
+  const bub = []; for (let i = 0; i < 16; i++) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#bfe0ff'); c.setAttribute('stroke-opacity', '.7'); c.setAttribute('stroke-width', '1'); bubbles.appendChild(c); bub.push({c, x: 0, y: 999, r: 2, v: 0}); }
+  let mode = 'IDLE', angle = 0, t = 0, level = 0, levelTarget = 0, dir = 1, dirT = 0, speed = 0, speedT = 0, last = performance.now(), remain = null;
+  const cfg = {IDLE: [0, 0], DETECTING: [70, .38], RUNNING: [110, .32], RINSING: [100, .36], SPINNING: [1100, 0], DRYING: [75, 0], COOL_DOWN: [40, 0], REFRESHING: [50, .05], PAUSE: [0, .3], RINSE_HOLD: [0, .34], END: [0, 0], ERROR: [0, .2]};
+  function set(run, s) {
+    mode = cfg[run] ? run : 'IDLE'; remain = s.remain_min;
+    [speedT, levelTarget] = cfg[mode];
+    const loop = (s.loop_sensor && ['WASPADA', 'LOOP'].includes(s.loop_sensor.status)) || (s.health === 'STUCK' && ['DETECTING', 'RUNNING'].includes(run));
+    if (run === 'DETECTING' && loop) levelTarget = .08; // water not retained in tub
+    $('drip').setAttribute('opacity', run === 'DETECTING' || loop ? 1 : 0);
+    $('drawerGlow').setAttribute('opacity', loop ? .9 : run === 'DETECTING' ? .35 : 0);
+    $('drawerGlow').setAttribute('stroke', loop ? '#fbb315' : '#66b3ff');
+    $('steam').setAttribute('opacity', run === 'DRYING' || run === 'REFRESHING' ? 1 : 0);
+    $('heatGlow').setAttribute('opacity', run === 'DRYING' ? .9 : run === 'COOL_DOWN' ? .3 : 0);
+    $('errRing').setAttribute('opacity', s.health === 'ERROR' || s.health === 'STUCK' ? 1 : 0);
+    $('washer').classList.toggle('shake', run === 'SPINNING');
+    $('lcd').textContent = ACTIVE.includes(run) || run === 'PAUSE' ? `${Math.floor((remain || 0) / 60)}:${String((remain || 0) % 60).padStart(2, '0')}` : run === 'END' ? 'End' : run === 'POWER_OFF' ? '' : '--:--';
+    $('lcdDot').setAttribute('fill', s.health === 'OK' ? '#0aac23' : s.health === 'OFFLINE' ? '#fbb315' : '#dc3c3d');
+    $('dialLed').setAttribute('opacity', run === 'POWER_OFF' ? .15 : 1);
+  }
+  function wavePath(lv, amp, ph, k) {
+    const y0 = cy + R - lv * 2 * R; let d = `M${cx - R - 4} ${cy + R + 4} L${cx - R - 4} ${y0}`;
+    for (let x = -R - 4; x <= R + 4; x += 6) d += ` L${cx + x} ${(y0 + Math.sin(x / k + ph) * amp + Math.sin(x / (k * .6) - ph * 1.3) * amp * .4).toFixed(1)}`;
+    return d + ` L${cx + R + 4} ${cy + R + 4}Z`;
+  }
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    speed += (speedT - speed) * Math.min(1, dt * (speedT > 500 ? .6 : 2));
+    level += (levelTarget - level) * Math.min(1, dt * .5);
+    if (mode !== 'SPINNING' && speedT > 0) { dirT += dt; if (dirT > 4.5) { dirT = 0; dir *= -1; } }
+    else dir = 1;
+    angle += speed * dir * dt;
+    drum.setAttribute('transform', `rotate(${angle.toFixed(1)} ${cx} ${cy})`);
+    // clothes: tumble (lifted then fall) vs spin (pinned to wall)
+    const spinK = Math.min(1, Math.max(0, (speed - 250) / 500));
+    CL.forEach((o, i) => {
+      const base = angle * Math.PI / 180 + o.ph;
+      const tumbleA = Math.PI / 2 + Math.sin(t * 1.9 * dir + o.ph * 1.7) * (speed > 5 ? 1.05 : .15) - dir * .25;
+      const a = tumbleA * (1 - spinK) + base * spinK;
+      const r = (speed > 5 ? 34 + 10 * Math.sin(t * 2.3 + i) : 46 + i * 3) * (1 - spinK) + 58 * spinK;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      o.p.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 57.3 + t * 40 * (1 - spinK)).toFixed(0)})`);
+      o.p.setAttribute('filter', spinK > .6 ? 'url(#blur)' : '');
+    });
+    const sl = mode === 'SPINNING' ? 0 : level;
+    $('wave').setAttribute('d', sl > .01 ? wavePath(sl, 3 + speed / 60, t * 3, 14) : '');
+    $('wave2').setAttribute('d', sl > .01 ? wavePath(sl + .02, 2.5 + speed / 80, -t * 2.2 + 1, 18) : '');
+    const surf = cy + R - sl * 2 * R;
+    bub.forEach(b => {
+      if (b.y < surf || b.y > cy + R) { if (sl > .05 && Math.random() < dt * 3) { b.x = cx + (Math.random() - .5) * R * 1.4; b.y = cy + R - 4; b.r = 1 + Math.random() * 3; b.v = 12 + Math.random() * 24; } else { b.c.setAttribute('r', 0); return; } }
+      b.y -= b.v * dt; b.x += Math.sin(t * 4 + b.r) * .3; b.c.setAttribute('cx', b.x.toFixed(1)); b.c.setAttribute('cy', b.y.toFixed(1)); b.c.setAttribute('r', b.r.toFixed(1));
+    });
+    requestAnimationFrame(frame);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
+  return {set};
+})();
+
+// ------------------------------------------------------------ settings & controls
+function pmUI() {
+  $('pmodel').innerHTML = Object.keys(DEFAULT_PM).filter(k => !['PAUSE', 'RINSE_HOLD'].includes(k)).map(k => `<div class="sim" style="margin:8px 0"><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${STAGE_COLOR[k]};margin-right:6px"></i>${STAGE_NAME[k]}</span><b id="pv_${k}">${PM[k]} W</b><input type="range" min="0" max="2000" step="10" value="${PM[k]}" data-pm="${k}" style="grid-column:1/-1"></div>`).join('');
+  document.querySelectorAll('[data-pm]').forEach(r => r.addEventListener('input', () => { PM[r.dataset.pm] = +r.value; $('pv_' + r.dataset.pm).textContent = r.value + ' W'; if (S) { renderEnergy(); renderCost(); } }));
+}
+pmUI();
+$('pmSave').addEventListener('click', () => { store.set('pm', PM); toast('Model daya disimpan'); });
+$('pmReset').addEventListener('click', () => { PM = Object.assign({}, DEFAULT_PM); store.set('pm', {}); pmUI(); if (S) render(); toast('Model daya direset'); });
+const tsel = $('tariffSel');
+if (![...tsel.options].some(o => +o.value === TARIFF)) { tsel.value = 'custom'; $('tariffCustom').style.display = 'block'; $('tariffCustom').value = TARIFF; } else tsel.value = [...tsel.options].find(o => +o.value === TARIFF).value;
+tsel.addEventListener('change', () => { if (tsel.value === 'custom') { $('tariffCustom').style.display = 'block'; return; } $('tariffCustom').style.display = 'none'; TARIFF = +tsel.value; store.set('tariff', TARIFF); if (S) render(); toast('Tarif ' + rp(TARIFF) + '/kWh'); });
+$('tariffCustom').addEventListener('change', e => { TARIFF = +e.target.value || 1444.7; store.set('tariff', TARIFF); if (S) render(); });
+$('waterRp').value = WATER_RP; $('waterRp').addEventListener('change', e => { WATER_RP = +e.target.value || 0; store.set('water', WATER_RP); if (S) render(); });
+$('repoName').textContent = DATA_REPO;
+$('tok').value = token ? '••••••••••••' : '';
+$('saveTok').addEventListener('click', () => { const v = $('tok').value.trim(); if (v && !v.startsWith('•')) { token = v; store.set('tok', v); } $('tok').value = token ? '••••••••••••' : ''; toast('Token disimpan'); load(); });
+$('clearTok').addEventListener('click', () => { token = ''; store.set('tok', ''); $('tok').value = ''; toast('Token dihapus'); });
+async function dispatch(wf, inputs) {
+  if (!token) { toast('Isi token GitHub dulu'); $('tok').focus(); return; }
+  $('ctlNote').textContent = 'Mengirim…';
+  try {
+    const r = await fetch(`https://api.github.com/repos/${DATA_REPO}/actions/workflows/${wf}/dispatches`, {method: 'POST', headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json'}, body: JSON.stringify({ref: 'main', inputs})});
+    $('ctlNote').innerHTML = r.ok ? `✅ Terkirim <b>${inputs.command || 'baca status'}</b>. Status diperbarui ±1 menit.` : `❌ Gagal (${r.status}). Cek token/izin.`;
+    if (r.ok) { toast('Perintah terkirim'); [40, 75, 120, 180].forEach(s => setTimeout(load, s * 1000)); }
+  } catch (e) { $('ctlNote').textContent = '❌ ' + e.message; }
+}
+let armed = null;
+document.querySelectorAll('[data-cmd]').forEach(b => b.addEventListener('click', () => {
+  const cmd = b.dataset.cmd;
+  if (['POWER_OFF', 'STOP'].includes(cmd) && armed !== b) { document.querySelectorAll('.arm').forEach(x => x.classList.remove('arm')); armed = b; b.classList.add('arm'); toast('Tekan sekali lagi untuk konfirmasi'); setTimeout(() => { if (armed === b) { armed = null; b.classList.remove('arm'); } }, 4000); return; }
+  armed = null; b.classList.remove('arm'); if (navigator.vibrate) navigator.vibrate(15); dispatch('control.yml', {command: cmd});
+}));
+$('refresh').addEventListener('click', () => dispatch('monitor.yml', {}));
+// tabs
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + b.dataset.t));
+  scrollTo({top: 0, behavior: 'smooth'}); if (navigator.vibrate) navigator.vibrate(8);
+  if (S) { renderChart24(); renderCost(); }
+}));
+// ticker: refresh live cost every 5 s, data every 60 s
+setInterval(() => { if (S && S.cycle) { renderEnergy(); } }, 5000);
+setInterval(load, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+load();
+})();
+</script>
+</body>
+</html>
